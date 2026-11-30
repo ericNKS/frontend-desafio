@@ -14,8 +14,7 @@ export function MainLayout() {
 
     const initialKey = location.pathname.split('/').slice(0, 2).join('/');
 
-    if (navigation.state === 'loading')
-        return <Spin fullscreen />;
+    if (navigation.state === 'loading') return <Spin fullscreen />;
 
     const dashboardItem: Item = {
         key: '/',
@@ -38,19 +37,22 @@ export function MainLayout() {
         onClick: () => navigate('/records'),
     };
 
-    const items = [dashboardItem, companiesItem, recordsItem];
+    const peoplesItem: Item = {
+        key: '/people',
+        icon: <AuditOutlined />,
+        label: 'Pessoas',
+        onClick: () => navigate('/people'),
+    };
 
-    const sider: GetProp<typeof Layout.Root, 'sider'> = props => (
-        <Layout.Sider {...props}
+    const items = [dashboardItem, peoplesItem, companiesItem, recordsItem];
+
+    const sider: GetProp<typeof Layout.Root, 'sider'> = (props) => (
+        <Layout.Sider
+            {...props}
             items={items}
             defaultSelectedKeys={[initialKey]}
         />
     );
 
-    return (
-        <Layout.Root
-            sider={sider}
-            content={() => <Layout.Content />}
-        />
-    );
+    return <Layout.Root sider={sider} content={() => <Layout.Content />} />;
 }
