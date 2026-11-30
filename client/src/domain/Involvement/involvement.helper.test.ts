@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 import {
     getWhistleblowerNames,
     hasPersonInvolvement,
+    isDraftListAnonymous,
     isRecordAnonymous,
     makeInvolvementErrorMessage,
+    mergePendingDraftInvolvement,
 } from './involvement.helper';
 import type { Involvement } from './Involvement.type';
 
@@ -182,5 +184,52 @@ describe('makeInvolvementErrorMessage', () => {
         };
 
         expect(makeInvolvementErrorMessage(response)).toBeNull();
+    });
+});
+
+describe('isDraftListAnonymous', () => {
+    it('returns true when draft list is empty or has no whistleblower', () => {
+        expect(isDraftListAnonymous([])).toBe(true);
+        expect(
+            isDraftListAnonymous([{ type: 'witness' }, { type: 'denounced' }]),
+        ).toBe(true);
+    });
+
+    it('returns false when draft list contains a whistleblower', () => {
+        expect(
+            isDraftListAnonymous([
+                { type: 'witness' },
+                { type: 'whistleblower' },
+            ]),
+        ).toBe(false);
+    });
+});
+
+describe('mergePendingDraftInvolvement', () => {
+    it('appends complete pending involvement when person is not yet in drafts', () => {
+        const result = mergePendingDraftInvolvement(
+            [{ person_id: 1, type: 'witness' }],
+            { person_id: 2, type: 'whistleblower' },
+        );
+
+        expect(result).toEqual([
+            { person_id: 1, type: 'witness' },
+            { person_id: 2, type: 'whistleblower' },
+        ]);
+    });
+
+    it('ignores incomplete or duplicate pending involvements', () => {
+        const drafts = [{ person_id: 1, type: 'witness' as const }];
+
+        expect(mergePendingDraftInvolvement(drafts, undefined)).toEqual(drafts);
+        expect(mergePendingDraftInvolvement(drafts, { person_id: 2 })).toEqual(
+            drafts,
+        );
+        expect(
+            mergePendingDraftInvolvement(drafts, {
+                person_id: 1,
+                type: 'denounced',
+            }),
+        ).toEqual(drafts);
     });
 });

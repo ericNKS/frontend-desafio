@@ -2,7 +2,12 @@ import { useLocation, useNavigate, useNavigation } from 'react-router';
 
 import { type GetProp, type MenuProps, Spin } from 'antd';
 
-import { AuditOutlined, BuildOutlined, HomeOutlined } from '@ant-design/icons';
+import {
+    AuditOutlined,
+    BuildOutlined,
+    HomeOutlined,
+    UserAddOutlined,
+} from '@ant-design/icons';
 import { Layout } from '@domain/@shared/Layout';
 
 type Item = NonNullable<MenuProps['items']>[number];
@@ -39,7 +44,7 @@ export function MainLayout() {
 
     const peoplesItem: Item = {
         key: '/people',
-        icon: <AuditOutlined />,
+        icon: <UserAddOutlined />,
         label: 'Pessoas',
         onClick: () => navigate('/people'),
     };

@@ -31,11 +31,40 @@ export const INVOLVEMENT_TYPE_OPTIONS: {
     { label: INVOLVEMENT_TYPE_LABELS.denounced, value: 'denounced' },
 ];
 
+export type DraftInvolvement = {
+    person_id: People.Model['id'];
+    type: Involvement.InvolvementType;
+};
+
 export function hasPersonInvolvement(
-    involvements: Involvement.Model[],
+    involvements: Pick<Involvement.Model, 'person_id'>[],
     personId: People.Model['id'],
 ): boolean {
     return involvements.some(involvement => involvement.person_id === personId);
+}
+
+export function isDraftListAnonymous(
+    involvements: Pick<Involvement.Model, 'type'>[],
+): boolean {
+    return !involvements.some(
+        involvement => involvement.type === 'whistleblower',
+    );
+}
+
+export function mergePendingDraftInvolvement(
+    drafts: DraftInvolvement[],
+    pending?: Partial<DraftInvolvement>,
+): DraftInvolvement[] {
+    if (!pending?.person_id || !pending?.type)
+        return drafts;
+
+    if (hasPersonInvolvement(drafts, pending.person_id))
+        return drafts;
+
+    return [
+        ...drafts,
+        { person_id: pending.person_id, type: pending.type },
+    ];
 }
 
 export function getWhistleblowerNames(
