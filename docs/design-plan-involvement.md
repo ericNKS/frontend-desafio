@@ -17,5 +17,5 @@ People
     - denounced (Denunciado).
 - **Validações**
     - Vincular uma pessoa a um relato com um tipo de envolvimento e verificar o vínculo.
-    - Verificar se um relato sem envolvido do tipo relatante é identificado como anônimo.
+    - Verificar se um relato sem envolvido (do tipo relatante) é identificado como anônimo.
     - Testar um cenário de falha relevante (por exemplo, dado obrigatório ausente ou vínculo inválido).
