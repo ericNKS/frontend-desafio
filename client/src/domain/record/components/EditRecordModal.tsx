@@ -5,6 +5,7 @@ import { App, Divider, Form, Modal } from 'antd';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 import { useCompaniesContext } from '@domain/company/Companies.context';
+import { RecordInvolvementsSection } from '@domain/Involvement/components/RecordInvolvementsSection';
 
 import { updateRecord } from '../api/update-record.service';
 import { useRecordsContext } from '../Records.context';
@@ -53,7 +54,8 @@ export function EditRecordModal() {
     return (
         <Modal
             open
-            title="Editar relato"
+            width={720}
+            title={`Detalhes do relato #${record.id}`}
             confirmLoading={isSending}
             onOk={form.submit}
             okText="Confirmar"
@@ -72,6 +74,10 @@ export function EditRecordModal() {
             >
                 <RecordFields companies={companies} />
             </Form>
+
+            <Divider />
+
+            <RecordInvolvementsSection recordId={record.id} />
         </Modal>
     );
 }

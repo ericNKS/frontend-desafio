@@ -42,33 +42,35 @@ export function RecordsActionsCell({ record }: Props) {
     };
 
     return (
-        <Space size="middle">
-            <Button
-                type="text"
-                icon={<EditOutlined />}
-                title="Editar"
-                onClick={handleEdit}
-            />
-
-            <Popconfirm
-                title="Excluir relato"
-                description="Tem certeza que deseja excluir o relato?"
-                open={isPopconfirmVisible}
-                placement="left"
-                cancelText="Não"
-                okText="Sim"
-                okType="danger"
-                okButtonProps={{ loading: isSending }}
-                onConfirm={handleDelete}
-                onCancel={() => setIsPopconfirmVisible(false)}
-            >
+        <div onClick={event => event.stopPropagation()}>
+            <Space size="middle">
                 <Button
                     type="text"
-                    icon={<DeleteOutlined />}
-                    title="Excluir"
-                    onClick={() => setIsPopconfirmVisible(true)}
+                    icon={<EditOutlined />}
+                    title="Editar"
+                    onClick={handleEdit}
                 />
-            </Popconfirm>
-        </Space>
+
+                <Popconfirm
+                    title="Excluir relato"
+                    description="Tem certeza que deseja excluir o relato?"
+                    open={isPopconfirmVisible}
+                    placement="left"
+                    cancelText="Não"
+                    okText="Sim"
+                    okType="danger"
+                    okButtonProps={{ loading: isSending }}
+                    onConfirm={handleDelete}
+                    onCancel={() => setIsPopconfirmVisible(false)}
+                >
+                    <Button
+                        type="text"
+                        icon={<DeleteOutlined />}
+                        title="Excluir"
+                        onClick={() => setIsPopconfirmVisible(true)}
+                    />
+                </Popconfirm>
+            </Space>
+        </div>
     );
 }
