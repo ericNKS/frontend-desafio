@@ -63,6 +63,10 @@ export function PeopleFields() {
                 label="Data de nascimento"
                 rules={[
                     {
+                        required: true,
+                        message: 'Por favor, digite uma data de nascimento',
+                    },
+                    {
                         validator: (_, value: Dayjs) => {
                             if (!value) return Promise.resolve();
 

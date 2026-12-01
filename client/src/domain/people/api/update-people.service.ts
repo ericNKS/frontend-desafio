@@ -3,7 +3,7 @@ import type { Service } from '@domain/@shared/service.type';
 
 import type { People } from '../people.type';
 
-type Body = Pick<People.BodyModel, 'name' | 'cpf' | 'email' | 'birth_date'>;
+type Body = Pick<People.Model, 'name' | 'cpf' | 'email' | 'birth_date'>;
 
 type Data = { people: People.Model };
 

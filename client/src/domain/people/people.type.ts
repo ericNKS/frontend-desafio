@@ -4,16 +4,9 @@ export namespace People {
         name: string;
         email: string;
         cpf: string;
-        birth_date: Date | null;
+        birth_date: string;
         created_at: string;
         updated_at: string;
         deleted_at: string | null;
-    };
-
-    export type BodyModel = {
-        name: string;
-        email: string;
-        cpf: string;
-        birth_date: string | null;
     };
 }

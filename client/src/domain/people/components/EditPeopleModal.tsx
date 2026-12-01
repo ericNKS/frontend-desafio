@@ -35,9 +35,7 @@ export function EditPeopleModal() {
 
         const body = {
             ...values,
-            birth_date: values.birth_date
-                ? dayjs(values.birth_date).format('YYYY-MM-DD')
-                : null,
+            birth_date: dayjs(values.birth_date).format('YYYY-MM-DD'),
         };
         const response = await updatePeople(person.id, body);
 
