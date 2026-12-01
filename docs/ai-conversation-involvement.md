@@ -96,3 +96,24 @@ Atualizou `implementation_plan.md` registrando a decisão:
 
 ### Agente
 Gerou este arquivo em `docs/ai-conversation-involvement.md` contendo o histórico fiel dos prompts, decisões técnicas, implementação e resultados de validação.
+
+---
+
+## Turno 6 — Cadastro de Envolvidos na Criação de Novo Relato
+
+### Usuário
+> Ao cadastrar um novo relato eu preciso que seja possível também cadastrar um envolvido
+
+### Agente — Implementação e Validação
+1. Confirmou que `POST /records` retorna o objeto `record` recém-criado com seu `id` (`response.data.record.id`).
+2. Adicionou os helpers `isDraftListAnonymous` e `mergePendingDraftInvolvement` em `client/src/domain/Involvement/involvement.helper.ts`, com mais 4 testes unitários em `involvement.helper.test.ts`.
+3. Criou `client/src/domain/Involvement/components/DraftInvolvementsSection.tsx` permitindo adicionar (opcionalmente) 0, 1 ou vários envolvidos durante a criação de um relato, com:
+   - Busca por nome/CPF no `Select` de pessoas;
+   - Pessoas já adicionadas exibidas como `— Já vinculada` e `disabled: true`;
+   - Tag dinâmica de **Relato anônimo** / **Relato identificado** conforme a presença de `whistleblower`;
+   - Remoção de itens do rascunho antes do envio.
+4. Atualizou `client/src/domain/record/components/CreateRecordModal.tsx` para:
+   - Validar caso o usuário preencha apenas Pessoa ou apenas Tipo sem completar o outro campo;
+   - Incluir automaticamente uma seleção completa pendente mesmo se o usuário clicar direto em **Cadastrar** sem clicar em **Adicionar** antes;
+   - Criar o relato via `createRecord` e vincular todos os envolvidos via `createInvolvement(createdRecordId, ...)` em paralelo, atualizando a tabela em seguida via `fetchRecords()`.
+5. Revalidou tudo no container `frontend`: `22/22` testes passando, `tsc --noEmit` limpo, `eslint` com `0` erros/warnings nos arquivos tocados, `vite build` concluído em `15.57s` e `server/` 100% intocado.
